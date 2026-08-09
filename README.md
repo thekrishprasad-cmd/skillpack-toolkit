@@ -2,6 +2,8 @@
 
 Free, open-source CLI to scaffold and validate Claude Agent Skill (`SKILL.md`) files — for Claude Code, OpenClaw, and anything else using the Agent Skills format.
 
+📖 **[Guides: how to write a SKILL.md, frontmatter reference, and real examples →](https://thekrishprasad-cmd.github.io/skillpack-toolkit/)**
+
 ## Why
 
 `SKILL.md` frontmatter has strict, easy-to-miss rules: `name` must be ≤64 chars, lowercase letters/digits/hyphens only, and can't contain "anthropic" or "claude"; `description` must be non-empty, ≤1024 chars, and free of XML tags. Nothing tells you when you've broken one of these until the skill silently fails to trigger. This CLI catches it before that happens.
@@ -38,7 +40,7 @@ One sample skill template is included in `templates/` so you can see the format.
 
 ## More templates
 
-A pack of 8 production-ready, tested skill templates (commit messages, PR review, bug triage, dependency audits, onboarding docs, changelogs, API-doc summarizing, test debugging) is available on [Gumroad](https://auraquest70.gumroad.com/l/nrimqk) for $15 if you want ready-to-use skills instead of writing your own from scratch. The CLI here is free either way.
+A pack of 8 production-ready, tested skill templates (commit messages, PR review, bug triage, dependency audits, onboarding docs, changelogs, API-doc summarizing, test debugging) is available on [Gumroad](https://auraquest70.gumroad.com/l/nrimqk) (pay what you want) if you want ready-to-use skills instead of writing your own from scratch. The CLI here is free either way.
 
 ## License
 
