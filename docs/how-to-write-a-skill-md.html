@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Write a SKILL.md File (Complete Guide) — Skillpack Toolkit</title>
+<meta name="description" content="A complete, spec-accurate guide to writing Claude Agent Skill (SKILL.md) files: frontmatter rules, structure, common mistakes, and how to test them.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html">Skillpack Toolkit</a>
+  <nav><a href="index.html">Guides</a><a href="https://github.com/thekrishprasad-cmd/skillpack-toolkit">GitHub</a></nav>
+</header>
+
+<h1>How to Write a SKILL.md File</h1>
+<p class="lede">Claude Agent Skills teach Claude to perform a task in a repeatable way. Each skill is a folder — usually just one file, <code>SKILL.md</code> — that Claude loads only when it's relevant. Here's how to write one correctly the first time.</p>
+
+<h2>1. Start with the frontmatter</h2>
+<p>Every <code>SKILL.md</code> begins with YAML frontmatter containing exactly two required fields:</p>
+<pre><code>---
+name: processing-pdfs
+description: Extracts text and tables from PDF files, fills forms, merges documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.
+---</code></pre>
+
+<h3>name</h3>
+<ul>
+  <li>Maximum 64 characters</li>
+  <li>Lowercase letters, numbers, and hyphens only — no spaces, no underscores, no capitals</li>
+  <li>Cannot contain the words "anthropic" or "claude"</li>
+  <li>Cannot contain XML tags</li>
+</ul>
+<p>Use <strong>gerund form</strong> (verb + -ing) where it reads naturally: <code>processing-pdfs</code>, <code>analyzing-spreadsheets</code>, <code>writing-commit-messages</code>. Avoid vague names like <code>helper</code> or <code>utils</code>.</p>
+
+<h3>description</h3>
+<ul>
+  <li>Must be non-empty, maximum 1,024 characters</li>
+  <li>Cannot contain XML tags</li>
+  <li>Write in <strong>third person</strong> — "Extracts text from PDFs," not "I can help you extract text"</li>
+  <li>State both <em>what it does</em> and <em>when to use it</em> — Claude uses this field alone to decide whether to load the skill among potentially 100+ available</li>
+</ul>
+<p>A vague description like <code>Helps with documents</code> gives Claude nothing to match against. Be specific about triggers: file types, keywords, task shapes.</p>
+
+<h2>2. Write the body for a smart reader</h2>
+<p>Claude already knows general programming and writing concepts. Don't explain what a PDF is — explain the specific approach this skill wants Claude to take. Every paragraph should justify its token cost: conversation history and other skills' metadata share the same context window.</p>
+
+<h2>3. Match freedom to fragility</h2>
+<p>Not every instruction needs to be a rigid script:</p>
+<ul>
+  <li><strong>High freedom</strong> (prose guidance) — when multiple approaches are valid and judgment matters, e.g. a code-review checklist.</li>
+  <li><strong>Medium freedom</strong> (templates with parameters) — when a preferred pattern exists but some variation is fine.</li>
+  <li><strong>Low freedom</strong> (exact commands, no deviation) — when operations are fragile, e.g. a database migration that must run in exact sequence.</li>
+</ul>
+
+<h2>4. Keep it under 500 lines</h2>
+<p>If a skill grows past ~500 lines, split it: keep the overview and quick-start in <code>SKILL.md</code>, and move advanced material into reference files like <code>REFERENCE.md</code> or <code>EXAMPLES.md</code>, linked directly from <code>SKILL.md</code>. Claude loads those only when needed.</p>
+<p>Keep references <strong>one level deep</strong>. If <code>SKILL.md</code> links to <code>advanced.md</code>, and <code>advanced.md</code> links to <code>details.md</code>, Claude may only partially read the nested file — link everything directly from <code>SKILL.md</code> instead.</p>
+
+<h2>5. Test before you ship it</h2>
+<p>Run the free validator against the real spec constraints above before committing:</p>
+<pre><code>npx skillpack-toolkit validate ./my-skill</code></pre>
+<p>It catches the mistakes that make a skill <em>silently</em> fail to trigger — a bad name, an over-length description, or references nested too deep — before you find out the hard way.</p>
+
+<a class="cta" href="index.html">See more guides →</a>
+
+<footer>
+  Part of <a href="index.html">Skillpack Toolkit</a>, a free, open-source CLI for validating Claude Agent Skills.
+</footer>
+</body>
+</html>

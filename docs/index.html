@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillpack Toolkit — Guides for Claude Agent Skills (SKILL.md)</title>
+<meta name="description" content="Free guides and a validator CLI for writing Claude Agent Skills (SKILL.md files) — for Claude Code, OpenClaw, and any Agent Skills-compatible tool.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="/skillpack-toolkit/">Skillpack Toolkit</a>
+  <nav>
+    <a href="https://github.com/thekrishprasad-cmd/skillpack-toolkit">GitHub</a>
+    <a href="https://auraquest70.gumroad.com/l/nrimqk">Template pack</a>
+  </nav>
+</header>
+
+<h1>Guides for writing Claude Agent Skills</h1>
+<p class="lede">Practical, spec-accurate guides for <code>SKILL.md</code> files — plus a free CLI that validates your frontmatter before Claude ever sees it.</p>
+
+<ul class="card-list">
+  <li>
+    <a href="how-to-write-a-skill-md.html">How to Write a SKILL.md File (Complete Guide)</a>
+    <p>Frontmatter rules, body structure, and the mistakes that make a skill silently fail to trigger.</p>
+  </li>
+  <li>
+    <a href="skill-md-frontmatter-reference.html">SKILL.md Frontmatter Reference</a>
+    <p>Every constraint on <code>name</code> and <code>description</code>, in one lookup table.</p>
+  </li>
+  <li>
+    <a href="claude-agent-skills-examples.html">Claude Agent Skills: Real Examples</a>
+    <p>Complete, working SKILL.md examples you can copy and adapt.</p>
+  </li>
+</ul>
+
+<h2>Validate your skills automatically</h2>
+<p>The <code>skillpack</code> CLI checks name length/charset, description limits, body length, and reference depth against the real Agent Skills spec — free and open source.</p>
+<pre><code>npx skillpack-toolkit validate ./my-skill</code></pre>
+<a class="cta" href="https://github.com/thekrishprasad-cmd/skillpack-toolkit">Get the CLI on GitHub →</a>
+
+<footer>
+  Skillpack Toolkit is free and open source (MIT). A pack of 8 ready-made skill templates is available <a href="https://auraquest70.gumroad.com/l/nrimqk">on Gumroad</a> (pay what you want).
+</footer>
+</body>
+</html>

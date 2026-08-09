@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Agent Skills: Real Examples — Skillpack Toolkit</title>
+<meta name="description" content="Complete, working Claude Agent Skill (SKILL.md) examples you can copy and adapt — covering commit messages, PR review, and dependency audits.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html">Skillpack Toolkit</a>
+  <nav><a href="index.html">Guides</a><a href="https://github.com/thekrishprasad-cmd/skillpack-toolkit">GitHub</a></nav>
+</header>
+
+<h1>Claude Agent Skills: Real Examples</h1>
+<p class="lede">Three complete <code>SKILL.md</code> files, each passing the <a href="skill-md-frontmatter-reference.html">frontmatter spec</a>. Copy the pattern, not just the words.</p>
+
+<h2>Example 1: Writing commit messages</h2>
+<pre><code>---
+name: writing-commit-messages
+description: Drafts commit messages from a staged diff, following conventional-commit style and focusing on why a change was made. Use when the user asks for a commit message, wants help writing one, or is about to commit staged changes.
+---
+
+# Writing commit messages
+
+## Process
+
+1. Read the staged diff (`git diff --cached`), not just file names.
+2. Identify the *type*: feat, fix, refactor, docs, test, chore.
+3. Write a subject line: `type(scope): summary`, imperative mood, under 72 chars.
+4. Only add a body if the diff needs context a reviewer wouldn't infer from the code.
+
+## Avoid
+
+- Listing every changed file in the body.
+- Vague subjects like "fix bug" or "update code."</code></pre>
+
+<h2>Example 2: Triaging bug reports</h2>
+<pre><code>---
+name: triaging-bug-reports
+description: Turns a vague bug report into a reproducible, prioritized issue by extracting the actual failure, checking for duplicates, and assigning severity. Use when a new bug report comes in, or when the user asks to triage or prioritize open issues.
+---
+
+# Triaging bug reports
+
+## Process
+
+1. Extract the concrete failure: what action, what expected result, what actually happened.
+2. Search existing issues for the same symptom before filing a new one.
+3. Try to reproduce from the report alone; if you can't, note what's missing.
+4. Assign severity by impact, not by how the report reads.
+
+## Output format
+
+Title: [component] one-line description
+Severity: critical|high|medium|low
+Repro: numbered steps, or "could not reproduce — missing: ..."</code></pre>
+
+<h2>Example 3: Auditing dependencies</h2>
+<pre><code>---
+name: auditing-dependencies
+description: Audits a project's dependencies for known vulnerabilities, unmaintained packages, and license conflicts before a release. Use when asked to audit dependencies, check for vulnerable packages, or review third-party licenses.
+---
+
+# Auditing dependencies
+
+## Process
+
+1. Run the ecosystem's built-in audit tool first (`npm audit`, `pip-audit`, etc.).
+2. Check whether the vulnerable code path is actually reachable from this project.
+3. Flag unmaintained packages (1-2+ years without a release) separately from vulnerable ones.
+4. Check licenses only for packages shipping in the final build.</code></pre>
+
+<h2>What makes these work</h2>
+<ul>
+  <li>Each <code>description</code> states both <em>what</em> and <em>when</em> in third person.</li>
+  <li>Each body is a numbered process, not a wall of prose.</li>
+  <li>Each includes an "Avoid" or output-format section — telling Claude what <em>not</em> to do is as useful as telling it what to do.</li>
+</ul>
+
+<p>Want 5 more, ready to use? The full 8-template pack (commit messages, PR review, bug triage, dependency audits, onboarding docs, changelogs, API-doc summarizing, test debugging) is on <a href="https://auraquest70.gumroad.com/l/nrimqk">Gumroad</a> — pay what you want.</p>
+
+<a class="cta" href="https://github.com/thekrishprasad-cmd/skillpack-toolkit">Validate your own with the free CLI →</a>
+
+<footer>
+  Part of <a href="index.html">Skillpack Toolkit</a>, a free, open-source CLI for validating Claude Agent Skills.
+</footer>
+</body>
+</html>

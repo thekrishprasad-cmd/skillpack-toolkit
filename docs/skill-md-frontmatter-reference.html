@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKILL.md Frontmatter Reference — Skillpack Toolkit</title>
+<meta name="description" content="Every constraint on Claude Agent Skill (SKILL.md) frontmatter — name and description rules — in one lookup table, plus the automated validator that checks them.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="index.html">Skillpack Toolkit</a>
+  <nav><a href="index.html">Guides</a><a href="https://github.com/thekrishprasad-cmd/skillpack-toolkit">GitHub</a></nav>
+</header>
+
+<h1>SKILL.md Frontmatter Reference</h1>
+<p class="lede">The complete constraint list for Agent Skills frontmatter, in one table.</p>
+
+<table>
+<tr><th>Field</th><th>Rule</th></tr>
+<tr><td><code>name</code></td><td>Required</td></tr>
+<tr><td><code>name</code></td><td>Maximum 64 characters</td></tr>
+<tr><td><code>name</code></td><td>Lowercase letters, numbers, and hyphens only</td></tr>
+<tr><td><code>name</code></td><td>Cannot contain "anthropic" or "claude"</td></tr>
+<tr><td><code>name</code></td><td>Cannot contain XML tags</td></tr>
+<tr><td><code>description</code></td><td>Required, must be non-empty</td></tr>
+<tr><td><code>description</code></td><td>Maximum 1,024 characters</td></tr>
+<tr><td><code>description</code></td><td>Cannot contain XML tags</td></tr>
+<tr><td><code>description</code></td><td>Should be third-person, stating what it does and when to use it</td></tr>
+<tr><td>Body</td><td>Recommended under 500 lines; split into reference files past that</td></tr>
+<tr><td>References</td><td>Should stay one level deep from <code>SKILL.md</code></td></tr>
+</table>
+
+<h2>Naming conventions</h2>
+<table>
+<tr><th>Pattern</th><th>Example</th></tr>
+<tr><td>Gerund (preferred)</td><td><code>processing-pdfs</code>, <code>writing-commit-messages</code></td></tr>
+<tr><td>Noun phrase (acceptable)</td><td><code>pdf-processing</code></td></tr>
+<tr><td>Avoid: vague</td><td><code>helper</code>, <code>utils</code>, <code>tools</code></td></tr>
+<tr><td>Avoid: reserved words</td><td><code>claude-helper</code>, <code>anthropic-tools</code></td></tr>
+</table>
+
+<h2>Check it automatically</h2>
+<p>Rather than checking each rule by hand, run the free CLI:</p>
+<pre><code>npx skillpack-toolkit validate ./my-skill
+npx skillpack-toolkit validate ./skills   # validates a whole directory, recursively</code></pre>
+<p>It flags every violation above, plus warns on body length and reference depth.</p>
+
+<a class="cta" href="how-to-write-a-skill-md.html">Read the full writing guide →</a>
+
+<footer>
+  Part of <a href="index.html">Skillpack Toolkit</a>, a free, open-source CLI for validating Claude Agent Skills.
+</footer>
+</body>
+</html>
